@@ -11,6 +11,7 @@ const FONTS_HREF = 'https://fonts.googleapis.com/css2?family=Newsreader:ital,ops
 const BG = '#111111'
 
 const NAV: ReadonlyArray<readonly [string, string]> = [
+  ['Dengar bareng', 'together'],
   ['Fitur', 'fitur'],
   ['Unduh', 'unduh'],
   ['Platform', 'platform'],
@@ -27,7 +28,7 @@ export default function SiteLayout() {
   const scroller = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const anchor = (id: string) => (pathname === '/' ? `#${id}` : `/#${id}`)
+  const anchor = (id: string) => id === 'together' ? '/together' : (pathname === '/' ? `#${id}` : `/#${id}`)
 
   useEffect(() => {
     const root = document.documentElement

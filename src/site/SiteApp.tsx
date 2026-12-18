@@ -3,6 +3,7 @@ import LandingPage from './LandingPage'
 import SiteLayout from './SiteLayout'
 import SiteLegalPage from './SiteLegalPage'
 import AccountPage from './AccountPage'
+import { TogetherPage, TogetherRoomPage } from './TogetherPages'
 
 /**
  * Aplikasi untuk peramban biasa. MusicVerse tidak punya versi web: satu-satunya halaman adalah landing untuk
@@ -17,6 +18,8 @@ const router = createBrowserRouter([
       { path: '/privacy', element: <SiteLegalPage kind="privacy" /> },
       { path: '/terms', element: <SiteLegalPage kind="terms" /> },
       { path: '/account', element: <AccountPage /> },
+      { path: '/together', element: <TogetherPage /> },
+      { path: '/together/:code', element: <TogetherRoomPage /> },
       { path: '*', element: <Navigate to="/" replace /> },
     ],
   },

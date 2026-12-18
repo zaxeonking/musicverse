@@ -42,3 +42,13 @@ Server (Vercel, tanpa awalan VITE_), untuk halaman tautan bagikan `/p/<kode>` (`
 ## Letak di repo
 Folder ini = `web/` di repo utama (app Android native ada di luarnya). Vercel: Settings > General > **Root Directory = `web`**.
 Aturan Firestore untuk tautan akun ada di `../firestore.rules` (deploy: `firebase deploy --only firestore:rules`).
+
+## Listen Together (web)
+
+- `/together` menampilkan direktori room publik dari Cloudflare Worker.
+- `/together/:code` menampilkan detail room publik yang masih aktif.
+- `/t/:code` tetap memakai halaman undangan server-rendered yang sudah ada.
+- Web hanya untuk discovery/detail/undangan; pemutaran dan kontrol musik tetap di Android.
+- Atur `VITE_TOGETHER_API_URL` ke URL Worker. Default aplikasi mengarah ke Worker MusicVerse.
+- Worker harus mengizinkan CORS untuk origin domain web pada endpoint `GET /v1/together/rooms`; tanpa CORS, browser akan memblokir fetch lintas origin.
+- Room privat tidak disertakan dalam directory Worker dan tidak ditampilkan di web.
